@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Seller Dashboard - Tracelt{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Seller Dashboard</h1>
+    <p>Welcome, {{ current_user.username }}!</p>
+    <div class="dashboard-links">
+        <a href="/seller/add" class="btn-primary">Add New Item</a>
+        <a href="/seller/my-items" class="btn-secondary">My Items</a>
+    </div>
+    <h2>Your Recent Items</h2>
+    <div class="items-grid">
+        {% for item in items %}
+        <div class="card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+            <p>Type: {{ item.type }}</p>
+            <p>Status: {{ item.status }}</p>
+            <a href="/seller/edit/{{ item.id }}" class="btn-secondary">Edit</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

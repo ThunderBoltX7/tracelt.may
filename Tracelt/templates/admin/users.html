@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Manage Users</h1>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}{% if user.username == secret_admin_username %} <strong>(Secret Admin)</strong>{% endif %}</td>
+                <td>{{ user.role }}</td>
+                <td>
+                    {% if user.username != secret_admin_username %}
+                    <form method="POST" action="/admin/change_role/{{ user.id }}" style="display:inline-block; margin-right: 0.5rem; margin-bottom: 0.25rem;">
+                        <select name="role">
+                            <option value="user" {% if user.role == 'user' %}selected{% endif %}>User</option>
+                            <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                        </select>
+                        <button type="submit" class="btn-secondary">Change Role</button>
+                    </form>
+                    {% endif %}
+                    {% if user.username != secret_admin_username %}
+                    <form method="POST" action="/admin/delete_user/{{ user.id }}" style="display:inline-block;">
+                        <button type="submit" class="btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

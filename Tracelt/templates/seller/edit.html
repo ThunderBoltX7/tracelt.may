@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Item - Seller{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Edit Item</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" value="{{ item.title }}" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description">{{ item.description }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="type">Type</label>
+            <select id="type" name="type" required onchange="toggleSaleFields()">
+                <option value="Lost" {% if item.type == 'Lost' %}selected{% endif %}>Lost</option>
+                <option value="Found" {% if item.type == 'Found' %}selected{% endif %}>Found</option>
+                <option value="Sale" {% if item.type == 'Sale' %}selected{% endif %}>Sale</option>
+            </select>
+        </div>
+        <div class="form-group" id="place-group">
+            <label for="place">Place</label>
+            <input type="text" id="place" name="place" value="{{ item.place }}">
+        </div>
+        <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" value="{{ item.date }}">
+        </div>
+        <div class="form-group">
+            <label for="contact">Contact</label>
+            <input type="text" id="contact" name="contact" value="{{ item.contact }}" required>
+        </div>
+        <div class="form-group" id="price-group" style="display: none;">
+            <label for="price">Price</label>
+            <input type="number" step="0.01" id="price" name="price" value="{{ item.price }}">
+        </div>
+        <div class="form-group" id="condition-group" style="display: none;">
+            <label for="condition">Condition</label>
+            <select id="condition" name="condition">
+                <option value="New" {% if item.condition == 'New' %}selected{% endif %}>New</option>
+                <option value="Used" {% if item.condition == 'Used' %}selected{% endif %}>Used</option>
+                <option value="Like New" {% if item.condition == 'Like New' %}selected{% endif %}>Like New</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="meet_time">Time to Meet</label>
+            <input type="datetime-local" id="meet_time" name="meet_time" value="{{ item.meet_time }}">
+        </div>
+        <div class="form-group">
+            <label for="meet_place">Where to Meet</label>
+            <input type="text" id="meet_place" name="meet_place" value="{{ item.meet_place }}">
+        </div>
+        <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                <option value="Available" {% if item.status == 'Available' %}selected{% endif %}>Available</option>
+                <option value="Sold" {% if item.status == 'Sold' %}selected{% endif %}>Sold</option>
+                <option value="Found" {% if item.status == 'Found' %}selected{% endif %}>Found</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="image">Image (leave empty to keep current)</label>
+            <input type="file" id="image" name="image" accept="image/*">
+        </div>
+        <button type="submit" class="btn-primary">Update Item</button>
+    </form>
+</div>
+<script>
+    function toggleSaleFields() {
+        const type = document.getElementById('type').value;
+        document.getElementById('price-group').style.display = type === 'Sale' ? 'block' : 'none';
+        document.getElementById('condition-group').style.display = type === 'Sale' ? 'block' : 'none';
+    }
+    toggleSaleFields();
+</script>
+{% endblock %}

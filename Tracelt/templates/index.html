@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Tracelt - Home{% endblock %}
+
+{% block content %}
+<h1>All Items</h1>
+
+<!-- Filters -->
+<div class="filters">
+    <form method="GET" class="filter-form">
+        <select name="category">
+            <option value="">All Categories</option>
+            <option value="Phone">Phone</option>
+            <option value="ID Card">ID Card</option>
+            <option value="Book">Book</option>
+            <option value="Bag">Bag</option>
+            <option value="Keys">Keys</option>
+            <option value="Other">Other</option>
+        </select>
+        <select name="type">
+            <option value="">All Types</option>
+            <option value="Lost">Lost</option>
+            <option value="Found">Found</option>
+            <option value="Sale">Sale</option>
+        </select>
+        <button type="submit" class="btn btn-secondary">Filter</button>
+    </form>
+</div>
+
+{% if items %}
+<div class="items-grid">
+    {% for item in items %}
+    <div class="item-card">
+        {% if item.image %}
+        <img src="{{ url_for('static', filename='uploads/' + item.image) }}" alt="{{ item.title }}">
+        {% else %}
+        <div class="no-image">No Image</div>
+        {% endif %}
+        <h3>{{ item.title }}</h3>
+        <div class="item-badges">
+            <span class="badge {{ item.type.lower() }}">{{ item.type }}</span>
+            <span class="badge {{ item.category.lower().replace(' ', '-') }}">{{ item.category }}</span>
+            {% if item.status == 'active' %}
+                <span class="badge active">🟢 Active</span>
+            {% elif item.status == 'resolved' %}
+                <span class="badge resolved">✅ Resolved</span>
+            {% elif item.status == 'sold' %}
+                <span class="badge sold">💰 Sold</span>
+            {% endif %}
+        </div>
+        {% if item.type == 'Sale' %}
+        <p>Price: ${{ "%.2f"|format(item.price) }}</p>
+        <p>Condition: {{ item.condition }}</p>
+        {% endif %}
+        <a href="/item/{{ item.id }}" class="btn btn-primary">View Details</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<div class="empty-state">
+    <h3>No items found</h3>
+    <p>Be the first to add a lost, found, or sale item!</p>
+    <a href="/add" class="btn btn-primary">Add Item</a>
+</div>
+{% endif %}
+{% endblock %}

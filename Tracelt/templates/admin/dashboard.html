@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Tracelt{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Admin Dashboard</h1>
+    <div class="dashboard-links">
+        <a href="/admin/users" class="btn-primary">Manage Users</a>
+        <a href="/admin/items" class="btn-secondary">Manage Items</a>
+    </div>
+    <h2>Overview</h2>
+    <p>Total Users: {{ users|length }}</p>
+    <p>Total Items: {{ items|length }}</p>
+</div>
+{% endblock %}

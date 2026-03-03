@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}My Items - Seller{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>My Items</h1>
+    <a href="/seller/add" class="btn-primary">Add New Item</a>
+    <div class="items-grid">
+        {% for item in items %}
+        <div class="card">
+            {% if item.image %}
+            <img src="{{ url_for('static', filename='uploads/' + item.image) }}" alt="{{ item.title }}">
+            {% endif %}
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+            <p>Type: {{ item.type }}</p>
+            <p>Status: {{ item.status }}</p>
+            <div class="actions">
+                <a href="/seller/edit/{{ item.id }}" class="btn-secondary">Edit</a>
+                <form method="POST" action="/seller/delete/{{ item.id }}" style="display:inline;">
+                    <button type="submit" class="btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

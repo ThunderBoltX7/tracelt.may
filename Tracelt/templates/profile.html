@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - {{ current_user.username }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>My Profile</h1>
+    <div class="profile-section">
+        <h2>Personal Information</h2>
+        <div class="profile-info">
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            {% if user.name %}
+            <p><strong>Name:</strong> {{ user.name }}</p>
+            {% endif %}
+            {% if user.class_name %}
+            <p><strong>Class:</strong> {{ user.class_name }}</p>
+            {% endif %}
+            {% if user.age %}
+            <p><strong>Age:</strong> {{ user.age }}</p>
+            {% endif %}
+            <p><strong>Role:</strong> {{ user.role.title() }}</p>
+            {% if user.description %}
+            <p><strong>Description:</strong></p>
+            <p>{{ user.description }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <h2>My Posted Items ({{ items|length }})</h2>
+        {% if items %}
+        <div class="items-grid">
+            {% for item in items %}
+            <div class="card">
+                {% if item.image %}
+                <img src="{{ url_for('static', filename='uploads/' + item.image) }}" alt="{{ item.title }}">
+                {% endif %}
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+                <p><strong>Type:</strong> {{ item.type }}</p>
+                <p><strong>Status:</strong> {{ item.status }}</p>
+                {% if item.price %}
+                <p><strong>Price:</strong> ${{ item.price }}</p>
+                {% endif %}
+                <a href="/item/{{ item.id }}" class="btn-secondary">View Details</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>You haven't posted any items yet. <a href="/add">Add your first item</a></p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
